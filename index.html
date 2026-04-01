@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Capsule Samples Vol. 1 — Kittball Records / T&B Sound Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff2d95;
+            --neon-magenta: #e040fb;
+            --neon-purple: #b024ff;
+            --chrome: #c8c8e0;
+            --dark-bg: #0a0a14;
+            --card-bg: #111122;
+            --grid-line: rgba(0, 240, 255, 0.06);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === RETRO PERSPECTIVE GRID === */
+        .retro-grid {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 45vh;
+            background:
+                linear-gradient(180deg, var(--dark-bg) 0%, transparent 35%),
+                linear-gradient(var(--neon-pink) 1px, transparent 1px),
+                linear-gradient(90deg, var(--neon-pink) 1px, transparent 1px);
+            background-size: 100% 100%, 60px 60px, 60px 60px;
+            transform: perspective(400px) rotateX(55deg);
+            transform-origin: bottom;
+            opacity: 0.1;
+            z-index: 0;
+            animation: gridScroll 4s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 0 0, 0 60px, 0 60px; }
+        }
+
+        /* === SCANLINE OVERLAY === */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.04) 2px,
+                rgba(0, 0, 0, 0.04) 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* === UTILITIES === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .neon-glow {
+            color: var(--neon-cyan);
+            text-shadow:
+                0 0 7px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 42px rgba(0, 240, 255, 0.3);
+        }
+
+        .pink-glow {
+            color: var(--neon-pink);
+            text-shadow:
+                0 0 7px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 42px rgba(255, 45, 149, 0.3);
+        }
+
+        /* === HEADER === */
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+        }
+
+        .logo span { color: var(--neon-pink); }
+
+        .nav-links a {
+            color: var(--chrome);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-left: 28px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* === HERO === */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse,
+                rgba(178, 36, 255, 0.12) 0%,
+                rgba(255, 45, 149, 0.05) 40%,
+                transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-cover {
+            width: 360px;
+            max-width: 85vw;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 45, 149, 0.25);
+            box-shadow:
+                0 0 40px rgba(255, 45, 149, 0.2),
+                0 0 80px rgba(178, 36, 255, 0.1),
+                0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .hero-cover:hover {
+            transform: scale(1.03);
+            box-shadow:
+                0 0 60px rgba(255, 45, 149, 0.35),
+                0 0 120px rgba(178, 36, 255, 0.15),
+                0 20px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5.5vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 40px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(255, 45, 149, 0.3));
+            line-height: 1.15;
+        }
+
+        .hero .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--chrome);
+            margin-top: 12px;
+            opacity: 0.7;
+        }
+
+        .hero .tagline {
+            font-size: 1.15rem;
+            color: #a0a0c0;
+            max-width: 620px;
+            margin: 24px auto 0;
+            font-weight: 300;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 44px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+
+        .stat { text-align: center; }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #7070a0;
+            margin-top: 4px;
+        }
+
+        /* === DIVIDER === */
+        .neon-divider {
+            width: 220px;
+            height: 2px;
+            margin: 60px auto;
+            background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), transparent);
+            box-shadow: 0 0 12px rgba(255, 45, 149, 0.3);
+        }
+
+        /* === SECTION TITLE === */
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--chrome);
+            margin-bottom: 50px;
+        }
+
+        /* === PACK GRID === */
+        .packs-section {
+            position: relative;
+            z-index: 10;
+            padding: 0 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 30px;
+        }
+
+        .pack-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 45, 149, 0.12);
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 45, 149, 0.4);
+            box-shadow:
+                0 0 30px rgba(255, 45, 149, 0.15),
+                0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .pack-cover-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pack-cover-wrap img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .pack-card:hover .pack-cover-wrap img {
+            transform: scale(1.05);
+        }
+
+        .pack-cover-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 40%;
+            background: linear-gradient(transparent, var(--card-bg));
+            pointer-events: none;
+        }
+
+        .pack-info {
+            padding: 20px 24px 26px;
+        }
+
+        .pack-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            text-shadow: 0 0 8px rgba(255, 45, 149, 0.25);
+        }
+
+        .pack-desc {
+            font-size: 0.95rem;
+            color: #8888aa;
+            margin-top: 8px;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .pack-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .tag {
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.12);
+            color: var(--neon-cyan);
+            font-size: 0.65rem;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .pack-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pack-wavs {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .pack-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        /* === FEATURES === */
+        .features {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            padding: 10px 20px 40px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+            max-width: 170px;
+        }
+
+        .feature-icon { font-size: 1.8rem; margin-bottom: 8px; }
+
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 0.85rem;
+            color: #7070a0;
+            font-weight: 300;
+        }
+
+        /* === BUNDLE CTA === */
+        .cta-section {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px 80px;
+        }
+
+        .cta-box {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.06), rgba(178, 36, 255, 0.06));
+            border: 1px solid rgba(255, 45, 149, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(255, 45, 149, 0.08);
+        }
+
+        .cta-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .price-original {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.25);
+            text-decoration: line-through;
+        }
+
+        .price-bundle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+        }
+
+        .savings-badge {
+            display: inline-block;
+            background: var(--neon-pink);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-top: 12px;
+            text-transform: uppercase;
+        }
+
+        .cta-details {
+            color: #8888aa;
+            font-size: 1rem;
+            margin-top: 16px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 16px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 30px rgba(255, 45, 149, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 0 50px rgba(255, 45, 149, 0.5),
+                0 0 80px rgba(178, 36, 255, 0.2);
+        }
+
+        /* === FOOTER === */
+        footer {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(0, 240, 255, 0.08);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--chrome);
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+
+        .footer-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.2);
+            margin-top: 6px;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .packs-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+            .hero-cover { width: 280px; }
+            .stats { gap: 28px; }
+            .nav-links { display: none; }
+            .cta-box { padding: 32px 24px; }
+            .features { gap: 28px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 50px 0 40px; }
+            .hero-cover { width: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="retro-grid"></div>
+
+<!-- HEADER -->
+<header>
+    <div class="container nav-inner">
+        <div class="logo">Kittball <span>Records</span></div>
+        <nav class="nav-links">
+            <a href="#packs">Packs</a>
+            <a href="#bundle">Bundle</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <img src="images/main_cover.jpeg" alt="Time Capsule Samples Vol. 1" class="hero-cover">
+        <h1>Time Capsule<br>Samples</h1>
+        <div class="subtitle">Volume 1</div>
+        <p class="tagline">Premium royalty-free synthwave sounds from the Tube &amp; Berger vault. Six curated packs. One legendary time machine.</p>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value neon-glow">711</div>
+                <div class="stat-label">WAV Samples</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value pink-glow">6</div>
+                <div class="stat-label">Unique Packs</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value pink-glow">100%</div>
+                <div class="stat-label">Royalty Free</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- FEATURES -->
+<div class="features">
+    <div class="feature">
+        <div class="feature-icon">&#127928;</div>
+        <div class="feature-title">Drum Loops</div>
+        <div class="feature-desc">Punchy, mix-ready grooves</div>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">&#127929;</div>
+        <div class="feature-title">Melodies</div>
+        <div class="feature-desc">Synths, keys &amp; shimmering guitars</div>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">&#127911;</div>
+        <div class="feature-title">24-Bit WAV</div>
+        <div class="feature-desc">Studio-grade, no quality compromise</div>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">&#9989;</div>
+        <div class="feature-title">Royalty Free</div>
+        <div class="feature-desc">Use in any release &mdash; no clearance</div>
+    </div>
+</div>
+
+<div class="neon-divider"></div>
+
+<!-- PACKS -->
+<section id="packs" class="packs-section">
+    <h2 class="section-title">The Collection</h2>
+
+    <div class="packs-grid">
+
+        <!-- Disco Amore -->
+        <div class="pack-card">
+            <div class="pack-cover-wrap">
+                <img src="images/disco_amore.jpeg" alt="Disco Amore">
+            </div>
+            <div class="pack-info">
+                <h3 class="pack-name">Disco Amore</h3>
+                <p class="pack-desc">Fall in love with these romantic synthwave sounds instantly. Lush vocals, sun-kissed guitars &amp; silky synths from the Italian Riviera at night.</p>
+                <div class="pack-tags">
+                    <span class="tag">Drums</span>
+                    <span class="tag">Vocals</span>
+                    <span class="tag">Guitar</span>
+                    <span class="tag">Synth</span>
+                    <span class="tag">Pads</span>
+                    <span class="tag">Bass</span>
+                </div>
+                <div class="pack-meta">
+                    <span class="pack-wavs">103 WAVs &middot; 136 MB</span>
+                    <span class="pack-price">&euro;9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amigatari -->
+        <div class="pack-card">
+            <div class="pack-cover-wrap">
+                <img src="images/amigatari.jpeg" alt="Amigatari">
+            </div>
+            <div class="pack-info">
+                <h3 class="pack-name">Amigatari</h3>
+                <p class="pack-desc">Boot up the future past. Pixel-perfect drums, crystalline synths &amp; pulsing basslines straight from the golden age of home computing.</p>
+                <div class="pack-tags">
+                    <span class="tag">Drums</span>
+                    <span class="tag">Guitar</span>
+                    <span class="tag">Synth</span>
+                    <span class="tag">Bass</span>
+                </div>
+                <div class="pack-meta">
+                    <span class="pack-wavs">96 WAVs &middot; 194 MB</span>
+                    <span class="pack-price">&euro;9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Polo Powder -->
+        <div class="pack-card">
+            <div class="pack-cover-wrap">
+                <img src="images/polo_powder.jpeg" alt="Polo Powder">
+            </div>
+            <div class="pack-info">
+                <h3 class="pack-name">Polo Powder</h3>
+                <p class="pack-desc">Champagne-soaked grooves for the fast lane. Sun-drenched guitars, golden synth melodies &amp; driving basslines with serious Miami Vice energy.</p>
+                <div class="pack-tags">
+                    <span class="tag">Drums</span>
+                    <span class="tag">Guitar</span>
+                    <span class="tag">Synth</span>
+                    <span class="tag">Bass</span>
+                </div>
+                <div class="pack-meta">
+                    <span class="pack-wavs">93 WAVs &middot; 184 MB</span>
+                    <span class="pack-price">&euro;9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Turbo Synth-Gel -->
+        <div class="pack-card">
+            <div class="pack-cover-wrap">
+                <img src="images/turbo_synthgel.jpeg" alt="Turbo Synth-Gel">
+            </div>
+            <div class="pack-info">
+                <h3 class="pack-name">Turbo Synth-Gel</h3>
+                <p class="pack-desc">Pure synthetic energy in a jar. The biggest pack in the collection &mdash; loaded with punchy drums, wide chords, deep pads &amp; massive bass.</p>
+                <div class="pack-tags">
+                    <span class="tag">Drums</span>
+                    <span class="tag">Synth</span>
+                    <span class="tag">Chords</span>
+                    <span class="tag">Pads</span>
+                    <span class="tag">Bass</span>
+                </div>
+                <div class="pack-meta">
+                    <span class="pack-wavs">172 WAVs &middot; 281 MB</span>
+                    <span class="pack-price">&euro;9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cassette Roulette Gourmet -->
+        <div class="pack-card">
+            <div class="pack-cover-wrap">
+                <img src="images/cassette_roulette.jpeg" alt="Cassette Roulette Gourmet">
+            </div>
+            <div class="pack-info">
+                <h3 class="pack-name">Cassette Roulette Gourmet</h3>
+                <p class="pack-desc">Spin the tape and taste the finest synth chords &amp; melodies &mdash; served on silver platters. A gourmet selection of playable one-shot instruments.</p>
+                <div class="pack-tags">
+                    <span class="tag">Chords</span>
+                    <span class="tag">Single Notes</span>
+                </div>
+                <div class="pack-meta">
+                    <span class="pack-wavs">123 WAVs</span>
+                    <span class="pack-price">&euro;9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Capsule One-Shots -->
+        <div class="pack-card">
+            <div class="pack-cover-wrap">
+                <img src="images/one_shots.jpeg" alt="Capsule One-Shots">
+            </div>
+            <div class="pack-info">
+                <h3 class="pack-name">Capsule One-Shots</h3>
+                <p class="pack-desc">Your drum machine, supercharged. Kicks, snares, claps &amp; hi-hats &mdash; ready to drop into any DAW and hit hard from the first beat.</p>
+                <div class="pack-tags">
+                    <span class="tag">Kicks</span>
+                    <span class="tag">Snares</span>
+                    <span class="tag">Claps</span>
+                    <span class="tag">Hi-Hats</span>
+                </div>
+                <div class="pack-meta">
+                    <span class="pack-wavs">124 WAVs</span>
+                    <span class="pack-price">&euro;9</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- BUNDLE CTA -->
+<section id="bundle" class="cta-section">
+    <div class="cta-box">
+        <h2>Get The Full Collection</h2>
+        <div class="price-row">
+            <span class="price-original">&euro;54</span>
+            <span class="price-bundle">&euro;39</span>
+        </div>
+        <div class="savings-badge">Save 28%</div>
+        <p class="cta-details">All 6 packs &middot; 711 WAV files &middot; 800+ MB of premium synthwave sounds</p>
+        <a href="#" class="cta-button">Get The Bundle</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-brand">T&amp;B Sound Lab &middot; Kittball Records</div>
+        <div class="footer-sub">&copy; 2026 Tube &amp; Berger &middot; All rights reserved</div>
+    </div>
+</footer>
+
+</body>
+</html>
